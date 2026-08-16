@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>777ゲーム</title>
+</head>
+<canvas id="confettiCanvas"
+style="
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+z-index:9999;
+"></canvas>
+
+
+<body>
+    <h1 style="font-size:80px;color:blue;left:50%;transform:translateX(-50%);position:absolute;top:-75px">777ゲーム</h1>
+   <p style="text-align: center; top: 40px;font-size:35px;color:black;left:50%;transform:translateX(-50%);position:absolute;">クリックしたボタンの合計値が7か77か777か7777になれば成功です</h3>
+    <p style="top:155px;font-size:30px;color:black;left:50%;transform:translateX(-50%);position:absolute;">potato-desの他のツールやゲームは<a style="font-size: 30px;" href="../index.html">こちら</a>から</p>    
+
+    <div id = "point" style="
+    position:absolute;
+    left:100px;
+    ">
+    <span id="pointText" style="font-size:30px;font-weight:bold;color:black;">現在のポイント0pt</span>
+    </div>
+    <div id = "stage" style="
+    position:absolute;
+    left:100px;
+    top:50px;">
+    <span id="stageText" style="font-size:30px;font-weight:bold;color:black;">現在のステージ:1</span>
+
+    <div id = "maxstage" style="
+    position:absolute;
+    left:0px;
+    top:50px;
+    ">
+    <span id="maxstageText" style="font-size:30px;font-weight:bold;color:black; white-space: nowrap;;">最大クリアステージ:1</span>
+
+    </div>
+
+    </div>
+<style>
+    .stage{
+        position:absolute;
+        display:block;
+        font-size:30px;
+    }
+</style>
+
+    <div id="firstbutton" style="
+    position:absolute;
+    font-size:50px;
+    font-weight:bold;
+    color:black;
+    background:yellow;
+    padding:10px 20px;
+    border-radius:10px;
+    cursor: pointer;
+    left:350px;
+    user-select: none;
+    top:350px;
+    display: block;
+    gap:10px;
+    "><span id="firstText"></span>
+    </div>
+
+
+ <div id="secondbutton" style="
+    position:absolute;
+    font-size:50px;
+    font-weight:bold;
+    color:black;
+    background:red;
+    padding:10px 20px;
+    border-radius:10px;
+    cursor: pointer;
+    left:650px;
+    user-select: none;
+    top:350px;
+    display: block;
+    gap:10px;
+    "><span id="secondText"></span>
+    </div>
+
+    <div id="thirdbutton" style="
+    position:absolute;
+    font-size:50px;
+    font-weight:bold;
+    color:black;
+    user-select: none;
+    background:green;
+    padding:10px 20px;
+    border-radius:10px;
+    cursor: pointer;
+    left:950px;
+    top:350px;
+    display: block;
+    gap:10px;
+    "><span id="thirdText"></span>
+    </div>
+
+     <div id="fourbutton" style="
+    position:absolute;
+    font-size:50px;
+    font-weight:bold;
+    color:black;
+    background:blue;
+    padding:10px 20px;
+    user-select: none;
+    border-radius:10px;
+    cursor: pointer;
+    left:350px;
+    top:500px;
+    display: block;
+    gap:10px;
+    "><span id="fourText"></span>
+    </div>
+
+     <div id="fivebutton" style="
+    position:absolute;
+    font-size:50px;
+    font-weight:bold;
+    color:black;
+    user-select: none;
+    background:purple;
+    padding:10px 20px;
+    border-radius:10px;
+    cursor: pointer;
+    left:650px;
+    top:500px;
+    display: block;
+    gap:10px;
+    "><span id="fiveText"></span>
+    </div>
+
+     <div id="sixbutton" style="
+    position:absolute;
+    font-size:50px;
+    font-weight:bold;
+    user-select: none;
+    color:black;
+    background:orange;
+    padding:10px 20px;
+    border-radius:10px;
+    cursor: pointer;
+    left:950px;
+    top:500px;
+    display: block;
+    gap:10px;
+    "><span id="sixText"></span>
+    </div>
+
+ <div id="okbutton" style="
+    position:absolute;
+    font-size:75px;
+    font-weight:bold;
+    color:white;
+    background:black;
+    padding:10px 20px;
+    border-radius:10px;
+    cursor: pointer;
+    left:1150px;
+    user-select: none;
+    top:550px;
+    display: block;
+    gap:10px;
+    "><span id="okText">お会計</span>
+    </div>
+
+<div id="fauls" style="
+    position:absolute;
+    font-size:100px;
+    font-weight:bold;
+    color:gray;
+    user-select: none;
+    background:black;
+    padding:10px 20px;
+    border-radius:10px;
+    cursor: pointer;
+  
+    top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: none;
+    "><span id="faulsText">失敗</span>
+    </div>
+
+<div id="success" style="
+     position: absolute;
+  font-size: 100px;
+  font-weight: bold;
+  color: black;
+  user-select: none;
+  background: yellow;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: none;
+    "><span id="successText">成功!</span>
+    </div>
+
+<div id="next" style="
+     position: absolute;
+  font-size: 60px;
+  font-weight: bold;
+  color: white;
+  user-select: none;
+  background: black;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+
+  top: 80%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: none;
+    "><span id="nextText">次の問題へ</span>
+    </div>
+
+<div id="retry" style="
+    position:absolute;
+    font-size:50px;
+    font-weight:bold;
+    color:gray;
+    user-select: none;
+    background:black;
+    padding:10px 20px;
+    border-radius:10px;
+    cursor: pointer;
+    top: 80%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: none;
+    "><span id="retryText">リトライ</span>
+    </div>
+
+<div id="homebutton" style="
+     position: absolute;
+  font-size: 50px;
+  font-weight: bold;
+  color: white;
+  user-select: none;
+  background: black;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+
+ top:10px;
+ left:10px;
+
+  display: block;
+    "><span id="homeText">𖠿</span>
+    </div>
+<!-- stage buttons generated dynamically -->
+<div id="stage-buttons">
+
+</div>
+
+
+</body>
+<script>
+    let clearStage=1;
+
+    const okbutton = document.getElementById("okbutton");  
+    const success = document.getElementById("success");
+    const fauls = document.getElementById("fauls");  
+    const nextbutton = document.getElementById("next");
+    const retrybutton = document.getElementById("retry");
+    const homebutton = document.getElementById("homebutton");
+    const pointText = document.getElementById("pointText");
+    const pointDisplay = document.getElementById("point");
+   
+
+    const firstbutton = document.getElementById("firstbutton");
+    const secondbutton = document.getElementById("secondbutton");
+    const thirdbutton = document.getElementById("thirdbutton");
+    const fourbutton = document.getElementById("fourbutton");
+    const fivebutton = document.getElementById("fivebutton");
+    const sixbutton = document.getElementById("sixbutton");
+
+
+    const firstText = document.getElementById("firstText");
+    const secondText = document.getElementById("secondText");
+    const thirdText = document.getElementById("thirdText");
+    const fourText = document.getElementById("fourText");
+    const fiveText = document.getElementById("fiveText");
+    const sixText = document.getElementById("sixText");
+  
+function showstagebuttons(){
+
+const container = document.getElementById("stage-buttons");
+container.innerHTML = "";
+
+for (let i = 1; i <= question.length; i++) {
+
+    const btn = document.createElement("button");
+    btn.className = "stage";
+    btn.id = i + "button";
+    btn.textContent = i;
+
+    btn.style.top = `${10 + Math.floor((i-1)/20)*60}px`;
+    btn.style.left = `${200 + ((i-1)%20)*60}px`;
+
+    if(i > clearStage+1){
+        btn.style.background = "gray";
+    }
+
+    btn.onclick = () => {
+
+        if(i > clearStage+1){
+            alert("まだこのステージは遊べません");
+            return;
+        }
+
+        hidestagebuttons();
+
+        questionNumber = i - 1;
+        result = 0;
+
+        contentNumber(questionNumber);
+
+        hidefaulsAndsuccessAndnext();
+
+        pointDisplay.style.display = "block";
+    }
+
+    container.appendChild(btn);
+}
+}
+
+
+function hidestagebuttons(){
+    for(let j = 1; j <= 300; j++){
+        document.getElementById(`${j}button`).style.display = "none";
+        }
+    }
+
+
+
+let point = 0;
+let result = 0;
+let questionNumber = 0;
+const sound = new Audio("buy.mp3");
+const sound2 = new Audio("金額表示.mp3");
+const sound3 = new Audio("miss.mp3");
+    const question = [
+
+["3","4","2","","",""],                     //7
+
+["10","20","30","17","40",""],              //77
+["25","50","2","5","12",""],                //77
+["70","3","4","9","1",""],                  //77
+
+["10","20","30","7","5","5"],        //77
+["15","12","20","10","5","15"]    ,  //77
+["8","9","10","11","12","27"]  ,     //77
+["14","13","12","11","10","17"]  ,   //77
+["5","10","15","20","12","15"]      //77
+["6","7","8","9","10","37"]   ,      //77
+["11","12","13","14","15","12"]   ,  //77
+["3","6","9","12","15","32"]      ,  //77
+["4","8","16","20","9","20"]      ,  //77
+["7","14","21","7","14","14"]    ,   //77
+["2","4","6","8","10","47"]      ,   //77
+["13","7","11","9","8","29"]    ,    //77
+["18","12","9","6","5","27"]    ,    //77
+["20","15","10","5","7","20"]   ,    //77
+["9","9","9","9","9","32"]      ,    //77
+["12","14","16","8","7","20"]   ,    //77
+["1","2","3","4","5","62"]     ,     //77
+["17","13","11","9","7","20"]    ,   //77
+["6","12","18","4","10","27"]  ,     //77
+["19","8","7","6","5","32"]     ,    //77
+
+["100","200","300","50","70",""]  ,  //777
+["120","150","200","80","90",""] ,   //777
+["250","200","100","70","80",""] ,   //777
+["111","222","100","50","60",""] ,   //777
+["90","180","270","60","70",""]  ,   //777
+["200","150","120","80","60",""]  ,  //777
+["50","100","150","200","250",""] ,  //777
+["300","120","110","90","80",""]  ,  //777
+["210","180","150","60","50",""]   , //777
+["130","140","150","160","170",""] , //777
+["70","140","210","280","50",""]  ,  //777
+["300","200","150","70","20",""] ,   //777
+["400","100","120","60","50",""]  ,  //777
+["250","180","120","90","70",""]  ,  //777
+["60","120","180","240","100",""]  , //777
+["90","110","130","150","170",""]  , //777
+["200","210","120","80","60",""]  ,  //777
+["310","200","120","80","50",""]   , //777
+["150","160","170","180","50",""]  , //777
+
+[ 42, 432, 345, 60, 39, 44 ],
+  [ 233, 158, 99, 39, 352, 34 ],
+  [ 19, 50, 33, 140, 440, 197 ],
+  [ 515, 250, 0, 12, 30, 44 ],
+  [ 17, 561, 59, 135, 22, 91 ],
+  [ 61, 93, 56, 708, 49, 20 ],
+  [ 201, 50, 56, 47, 85, 576 ],
+  [ 296, 376, 36, 71, 91, 14 ],
+  [ 76, 76, 309, 152, 48, 316 ],
+  [ 91, 24, 297, 45, 33, 480 ],
+  [ 758, 78, 15, 4, 97, 84 ],
+  [ 423, 48, 271, 95, 68, 15 ],
+  [ 86, 56, 513, 196, 64, 4 ],
+  [ 571, 205, 89, 78, 1, 52 ],
+  [ 73, 93, 32, 44, 574, 159 ],
+  [ 78, 65, 85, 21, 260, 517 ],
+  [ 95, 56, 11, 31, 99, 766 ],
+  [ 85, 49, 58, 13, 764, 87 ],
+  [ 98, 344, 39, 347, 37, 10 ],
+  [ 153, 55, 44, 194, 56, 430 ],
+  [ 92, 581, 99, 20, 196, 62 ],
+  [ 41, 100, 449, 74, 24, 254 ],
+  [ 93, 101, 48, 85, 676, 18 ],
+  [ 85, 25, 17, 35, 10, 757 ],
+  [ 49, 48, 19, 34, 67, 758 ],
+  [ 9, 18, 28, 94, 26, 750 ],
+  [ 19, 98, 700, 47, 77, 46 ],
+  [ 45, 81, 624, 72, 16, 86 ],
+  [ 80, 357, 23, 420, 37, 100 ],
+  [ 146, 50, 631, 62, 96, 43 ],
+  [ 229, 2, 58, 90, 240, 306 ],
+  [ 723, 97, 53, 0, 50, 1 ],
+  [ 48, 98, 35, 729, 99, 89 ],
+  [ 687, 72, 79, 90, 43, 46 ],
+  [ 24, 36, 30, 355, 422, 57 ],
+  [ 48, 371, 68, 37, 406, 79 ],
+  [ 44, 193, 262, 82, 204, 118 ],
+  [ 319, 86, 109, 349, 77, 42 ],
+  [ 43, 73, 93, 80, 593, 104 ],
+  [ 167, 360, 235, 76, 64, 15 ],
+  [ 56, 736, 41, 88, 80, 75 ],
+  [ 685, 24, 30, 16, 68, 22 ],
+  [ 99, 744, 10, 23, 84, 15 ],
+  [ 77, 51, 47, 777, 97, 16 ],
+  [ 110, 580, 98, 28, 59, 48 ],
+  [ 542, 50, 109, 81, 30, 126 ],
+  [ 591, 82, 104, 60, 80, 91 ],
+  [ 135, 617, 18, 17, 8, 57 ],
+  [ 497, 280, 70, 25, 24, 83 ],
+  [ 90, 56, 42, 735, 35, 42 ],
+  [ 34, 27, 342, 92, 72, 343 ],
+  [ 55, 743, 41, 34, 64, 70 ],
+  [ 36, 40, 340, 95, 77, 401 ],
+  [ 65, 64, 52, 745, 15, 17 ],
+  [ 635, 76, 45, 16, 142, 56 ],
+  [ 81, 664, 58, 113, 18, 60 ],
+  [ 80, 52, 51, 52, 622, 83 ],
+  [ 316, 256, 37, 162, 15, 6 ],
+  [ 59, 701, 70, 7, 90, 69 ],
+  [ 81, 441, 31, 285, 45, 51 ],
+  [ 701, 47, 34, 29, 76, 47 ],
+  [ 90, 40, 718, 59, 84, 24 ],
+  [ 147, 61, 53, 46, 86, 544 ],
+  [ 427, 239, 69, 101, 47, 10 ],
+  [ 95, 36, 97, 68, 761,16 ],
+  [ 91, 311, 466, 95, 43, 69 ],
+  [ 240, 25, 34, 29, 474, 94 ],
+  [ 555, 42, 70, 55, 222, 84 ],
+  [ 71, 19, 754, 77, 77, 23 ],
+  [ 27, 346, 50, 63, 84, 431 ],
+  [ 44, 65, 100, 394, 78, 383 ],
+  [ 628, 14, 53, 39, 99, 43 ],
+  [ 31, 677, 24, 71, 37, 100 ],
+  [ 772, 5, 59, 70, 19, 85 ],
+  [ 88, 46, 751, 26, 45, 0 ],
+  [ 436, 271, 36, 34, 78, 28 ],
+  [ 148, 145, 369, 115, 51, 51 ],
+  [ 38, 41, 82, 42, 735, 36 ],
+  [ 16, 536, 33, 241, 100, 31 ],
+  [ 580, 184, 45, 91, 4, 9 ],
+  [ 13, 375, 257, 72, 105, 27 ],
+  [ 86, 48, 38, 49, 687, 90 ],
+  [ 752, 61, 29, 12, 32, 13 ],
+  [ 84, 15, 34, 80, 171, 572 ],
+  [ 411, 16, 33, 316, 46, 4 ],
+  [ 727, 93, 35, 7, 8, 88 ],
+  [ 68, 413, 91, 210, 154, 38 ],
+  [ 63, 263, 380, 71, 45, 42 ],
+  [ 75, 78, 33, 599, 10, 168 ],
+  [ 52, 26, 201, 21, 383, 193 ],
+  [ 79, 504, 2, 34, 54, 271 ],
+  [ 71, 65, 560, 85, 217, 68 ],
+  [ 232, 341, 25, 71, 164, 40 ],
+  [ 64, 100, 648, 50, 41, 65 ],
+  [ 51, 81, 549, 74, 228, 64 ],
+  [ 22, 108, 28, 488, 23, 158 ],
+  [ 25, 479, 30, 298, 18, 82 ],
+  [ 395, 96, 254, 87, 38, 3 ],
+  [ 17, 50, 22, 416, 361, 40 ],
+  [ 27, 756, 42, 19, 2, 0 ]  
+  
+  [912,857,6784,933,60,824],
+  [302,22,7755,871,185,531],
+  [2316,2028,1452,604,123,1254],
+  [731,287,2639,3609,1529,471],
+  [4780,281,1462,1254,168,714],
+  [5522,151,823,1176,224,928],
+  [775,3386,4391,395,158,167],
+  [1763,5725,94,571,195,782],
+  [103,592,540,220,7674,678],
+  [5734,860,578,867,316,152]
+  ,[4816,708,1314,664,120,1527],[3185,724,1233,966,2199,1160],[384,937,6286,1171,49,271],
+  [333,1885,312,312,1424,4156],[6805,858,250,94,188,20],[261,5313,740,2464,507,525],[6844,71,201,391,270,499],
+  [781,1145,743,5723,909,918],
+  [1346,3356,1512,913,817,650],
+  [152,224,446,7553,703,555],
+  [4134,358,693,514,2436,941],
+  [6469,39,348,518,723,28],
+  [453,6907,717,881,153,796],
+  [4503,779,1559,831,24,81],[551,524,508,7777,960,382],[4979,860,229,2464,334,204],[1320,3414,349,786,2257,633],[252,6835,942,576,725,826],[247,4880,1771,871,255,419],[407,239,6195,659,1582,440],[347,340,7692,529,85,162],[531,182,677,172,7777,183],[3300,3890,240,123,514,224],[705,6866,450,911,523,612],[2010,444,615,1382,4184,201],[480,7777,925,843,333,243],[935,4154,561,3226,235,397],[980,361,498,4580,1731,968],[2512,2039,468,470,234,3226],[928,1467,357,867,1277,5033],[878,3631,3268,977,709,957],[292,517,433,626,174,7603],[448,3971,931,2482,170,1324],[524,6977,162,108,530,837],[926,4692,278,435,1003,2082],[357,794,711,212,2672,5105],[639,985,3714,2087,17,1959],[3642,3921,257,138,76,875],[4327,454,286,332,2371,1079],[658,1379,296,248,6150,769],[212,155,7777,724,930,317],[904,4836,868,539,2941,445],[2372,625,783,698,485,4622],[446,6886,821,211,842,891],[986,949,337,447,6454,246],[682,993,435,7777,343,732],[2847,815,347,865,294,4930],[564,850,2598,50,5129,937],[317,2570,374,5207,651,608],[297,933,773,120,2220,5437],[3807,378,210,389,3893,77],[354,6041,1110,623,735,3],[7023,341,479,53,175,701],[974,3141,2959,966,704,1677],[788,1822,901,849,5167,347],[410,2346,419,746,177,4602],[138,2220,1461,3958,353,633],[2735,202,259,383,225,5042],[6248,825,360,540,15,149],[936,1291,2254,59,3237,957],[3605,984,372,485,3800,251],[3361,869,629,907,557,3547],[452,513,917,6061,1716,949],[2451,690,4640,560,126,273],[175,6670,655,979,425,1107],[203,6651,176,222,189,937],[324,511,616,5194,2583,799],[4934,343,731,1149,326,294],[403,7777,986,797,599,486],[590,1575,6202,984,521,489],[129,489,555,660,575,7648],[5062,155,877,2560,511,244],[6705,844,1,401,958,113],[7015,665,244,55,399,42],[4550,2333,565,268,329,727],[408,413,1025,6339,615,884],[356,915,1541,977,190,5880],[2292,655,438,3695,173,1790],[5848,67,426,1862,696,534],[3418,838,3414,945,630,331],[4317,1148,917,485,1589,723],[7011,682,47,16,532,21],[3427,1032,2107,857,354,454],[2197,553,831,1325,291,4255],[498,233,609,917,366,7777],[700,179,906,7777,697,589],[3947,2824,235,324,447,995],[7503,144,828,129,780,1],[823,384,532,712,7777,395],[681,859,211,467,978,7777],[680,777,214,374,7777,660],[5821,1870,623,448,25,61],[2319,3498,1422,281,814,538],[816,447,3613,1626,532,2006],[7777,771,839,247,320,477],[719,5357,927,332,171,1493],[628,444,4004,205,480,3773],[685,5834,366,1577,894,520],[5288,198,271,2489,991,322],[749,7777,992,806,698,177],[994,5360,787,2417,584,500],[354,800,2357,3732,1688,357],[6397,564,1348,726,15,17],[542,252,4701,950,1883,243],[868,6191,532,1221,264,101],[7777,838,996,910,422,885],[293,202,3244,438,362,4533],[4000,355,488,2836,340,586],[210,5319,776,2458,467,430],[2873,356,819,166,3890,1014],[696,6522,835,362,57,1],[540,4646,30,794,182,3101],[632,843,6062,159,1715,954],[4368,405,306,74,9,3326],[437,7228,292,257,210,856],[1342,686,600,5169,54,1212],[5231,835,576,987,2546,423],[4113,3664,725,633,725,1000],[3689,2297,877,1242,435,114],[304,687,7777,905,159,679],[522,1766,356,664,201,6011],[663,674,941,482,7454,323],[4003,109,2387,1278,967,987],[7777,297,193,235,960,852],[661,889,6368,823,586,320],[234,6683,43,374,443,394],[805,4050,2372,243,305,1355],[546,3396,4315,456,66,818],[648,866,1897,3759,999,2121],[4429,379,783,892,1513,1835],[964,1519,547,6258,446,237],[323,770,7777,347,628,682],[4214,2932,274,829,357,665],[4212,596,430,1082,2483,804],[4800,209,175,808,598,2977],[4733,1042,952,2002,495,824],[237,157,6514,163,1263,206],[1802,558,651,3979,1074,364],[792,160,4154,2219,720,1404],[4408,3358,10,1,0,0],[722,5383,1728,762,198,468],[6942,503,139,773,520,193],[737,657,5644,2133,957,367],[5363,757,1661,644,905,753],[5399,265,1205,218,614,559],[467,2704,4387,613,73,883],[2346,5379,33,741,19,503],[1113,4026,1200,991,788,1438],[870,804,206,283,6973,597],[273,907,2923,4854,460,443],[4609,3168,883,579,371,619],[317,497,266,7460,722,724],[6159,283,1604,14,823,419],[2626,5151,976,630,945,526],[779,254,1865,636,4766,892],[755,7777,989,881,286,986],[2012,4665,687,271,142,670],[911,6214,288,281,561,1563],[5619,2158,541,938,426,464],[686,4879,258,667,1825,1073],[294,941,657,2645,4160,972],[401,2777,637,1723,842,2876],[789,83,7694,889,479,712],[2703,3294,120,1660,269,278],[1790,4525,172,849,422,613],[462,2755,2568,2454,686,697],[631,596,3197,1005,404,2979],[806,6370,1407,811,409,847],[536,686,889,7777,814,264],[295,5376,764,410,231,1227],[7777,474,503,852,302,979],[647,437,388,852,4102,3675],[428,853,4571,821,1925,616],[427,847,688,7777,184,483],[2927,4850,516,980,886,955],[446,2015,881,187,5762,405],[6691,849,197,21,0,19],[671,5610,2167,957,482,962],[3236,168,533,2497,1365,679],[6484,418,107,374,970,1186],[5168,1099,614,1053,457,365],[2186,693,5580,11,845,591],[382,477,694,210,566,7777],[3111,737,828,179,2367,2299],[317,432,7498,184,192,87],[275,7777,416,363,150,496],[2087,1755,850,568,698,3085],[5438,749,1287,213,169,90],[924,6226,485,166,1066,778],[2023,5196,401,523,157,436]
+
+
+];
+
+    
+
+function hidebutton(){
+    document.getElementById("firstbutton").style.display="none";
+    document.getElementById("secondbutton").style.display="none";
+    document.getElementById("thirdbutton").style.display="none";
+    document.getElementById("fourbutton").style.display="none";
+    document.getElementById("fivebutton").style.display="none";
+    document.getElementById("sixbutton").style.display="none";
+}
+hidebutton();
+
+function hidequastion(){
+    firstbutton.style.display="none";
+    secondbutton.style.display="none";
+    thirdbutton.style.display="none";
+    fourbutton.style.display="none";
+    fivebutton.style.display="none";
+    sixbutton.style.display="none";
+    okbutton.style.display="none";
+}
+
+function showsuccess(){
+    success.style.display="block";
+    hidequastion();
+    nextbutton.style.display="block";
+}
+
+function showfauls(){
+    fauls.style.display="block";
+    hidequastion();
+    retrybutton.style.display="block";
+}
+
+function hidefaulsAndsuccessAndnext(){
+    fauls.style.display="none";
+    success.style.display="none";
+    nextbutton.style.display="none";
+    retrybutton.style.display="none";
+}
+
+
+const canvas = document.getElementById("confettiCanvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+
+function createConfetti() {
+    confetti = [];
+    for (let i = 0; i < 150; i++) {
+        confetti.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            size: Math.random() * 8 + 4,
+            speed: Math.random() * 3 + 2,
+            color: `hsl(${Math.random()*360},100%,50%)`,
+            rotation: Math.random() * 360
+        });
+    }
+}
+
+function drawConfetti() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    confetti.forEach(p => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+        ctx.restore();
+
+        p.y += p.speed;
+        p.rotation += 0.1;
+
+        if (p.y > canvas.height) {
+            p.y = -10;
+            p.x = Math.random() * canvas.width;
+        }
+    });
+}
+
+function startConfetti(){
+    createConfetti();
+    let duration = 2500;
+    let start = Date.now();
+
+    function animate(){
+        drawConfetti();
+        if(Date.now() - start < duration){
+            requestAnimationFrame(animate);
+        } else {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+        }
+    }
+
+    animate();
+}
+
+
+function contentNumber(x){ 
+    let y = 0;
+    if(question[x][y]!=""){
+    firstText.textContent = question[x][y];
+        document.getElementById("firstbutton").style.display="block";
+     y++}
+    if(question[x][y]!=""){
+    secondText.textContent = question[x][y];
+        document.getElementById("secondbutton").style.display="block";
+     y++}
+    if(question[x][y]!=""){
+    thirdText.textContent = question[x][y];
+        document.getElementById("thirdbutton").style.display="block";
+    y++}
+    if(question[x][y]!=""){
+    fourText.textContent = question[x][y];
+        document.getElementById("fourbutton").style.display="block";
+    y++}
+    if(question[x][y]!=""){
+    fiveText.textContent = question[x][y];
+        document.getElementById("fivebutton").style.display="block";
+    y++}
+    if(question[x][y]!=""){
+    sixText.textContent = question[x][y];
+        document.getElementById("sixbutton").style.display="block";
+    y++}
+hidefaulsAndsuccessAndnext();
+okbutton.style.display="block";
+
+}
+contentNumber(questionNumber);
+
+
+firstbutton.onclick = () => {
+          result+=Number(firstText.textContent);
+          sound.currentTime = 0; 
+          sound.play();
+          
+        };
+
+secondbutton.onclick = () => {
+          result+=Number(secondText.textContent);
+          sound.currentTime = 0;
+          sound.play();
+        };
+
+thirdbutton.onclick = () => {
+          result+=Number(thirdText.textContent);
+            sound.currentTime = 0;
+          sound.play();
+        };
+
+fourbutton.onclick = () => {
+          result+=Number(fourText.textContent);
+            sound.currentTime = 0;
+          sound.play();
+        };
+
+fivebutton.onclick = () => {
+          result+=Number(fiveText.textContent);
+            sound.currentTime = 0;
+          sound.play();
+        };
+
+sixbutton.onclick = () => {
+          result+=Number(sixText.textContent);
+            sound.currentTime = 0;
+          sound.play();
+        
+        };
+
+  
+nextbutton.onclick = () => {
+         result-=result;
+         questionNumber++;
+         contentNumber(questionNumber);
+        };
+
+
+
+okbutton .onclick = () => {
+          console.log(result);
+           
+    if(result=="7"||result=="77"||result=="777"||result=="7777"){
+        console.log(`成功！`);
+    showsuccess();
+    startConfetti();
+sound2.currentTime = 0;
+          sound2.play(); 
+if(result=="7"){
+    point+=1;
+    console.log(point);
+    clearStage = questionNumber + 1;
+    document.getElementById("stageText").textContent = `現在のステージ:${clearStage+1}`;
+    document.getElementById("maxstageText").textContent = `最大クリアステージ:${Math.max(clearStage, clearStage)}`;
+}
+else if(result=="77"){
+    point+=10;
+    console.log(point);
+    clearStage = questionNumber + 1;
+    document.getElementById("stageText").textContent = `現在のステージ:${clearStage+1}`;
+    document.getElementById("maxstageText").textContent = `最大クリアステージ:${Math.max(clearStage, clearStage)}`;
+}
+else if(result=="777"){
+    point+=100;
+    console.log(point);
+    clearStage = questionNumber + 1;
+    document.getElementById("stageText").textContent = `現在のステージ:${clearStage+1}`;
+    document.getElementById("maxstageText").textContent = `最大クリアステージ:${Math.max(clearStage, clearStage)}`;
+}
+
+else if(result=="7777"){
+    point+=1000;
+    console.log(point);
+    clearStage = questionNumber + 1;
+    document.getElementById("stageText").textContent = `現在のステージ:${clearStage+1}`;
+    document.getElementById("maxstageText").textContent = `最大クリアステージ:${Math.max(clearStage, clearStage)}`;
+}
+
+}
+    
+    else{showfauls();
+sound3.currentTime = 0;
+          sound3.play();
+    }
+    
+          result-=result
+            pointText.textContent = `現在のポイント${point}pt`;
+             pointDisplay.style.display="block";
+    }
+
+
+retrybutton.onclick = () => {
+    hidefaulsAndsuccessAndnext();
+    contentNumber(questionNumber);
+}
+function drawhome(){
+    
+
+
+
+}
+homebutton.onclick = () => {
+    hidefaulsAndsuccessAndnext();
+    hidequastion();
+    showstagebuttons();
+    
+}
+</script>
+
+</html>
